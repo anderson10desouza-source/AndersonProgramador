@@ -1,0 +1,263 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import type { Partner } from '../data/partners';
+
+interface AddPartnerModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onAddPartner: (partner: Partner) => void;
+}
+
+export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerModalProps) {
+  const [name, setName] = useState('');
+  const [role, setRole] = useState('');
+  const [whatsapp, setWhatsapp] = useState('');
+  const [instagram, setInstagram] = useState('');
+  const [description, setDescription] = useState('');
+  const [email, setEmail] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const trimmedName = name.trim();
+    const trimmedRole = role.trim();
+    const trimmedWhatsapp = whatsapp.trim();
+    if (!trimmedName || !trimmedRole || !trimmedWhatsapp) return;
+
+    const cleanSlug = trimmedName
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+
+    const formattedIg = instagram.trim()
+      ? instagram.trim().startsWith('@')
+        ? instagram.trim()
+        : `@${instagram.trim()}`
+      : `@${cleanSlug || 'parceiro'}`;
+
+    const cleanEmail =
+      email.trim() || `contato@${cleanSlug || 'parceiro'}.com.br`;
+
+    const summary =
+      description.trim() ||
+      `Serviços especializados em ${trimmedRole} com atendimento personalizado junto ao Anderson Programador.`;
+
+    const newPartner: Partner = {
+      id: `${cleanSlug || 'parceiro'}-${Date.now()}`,
+      name: trimmedName,
+      role: trimmedRole,
+      shortRole: trimmedRole,
+      badgeText: trimmedRole.toUpperCase(),
+      badgeIcon: 'handshake',
+      description: summary,
+      fullBio: summary,
+      whatsapp: trimmedWhatsapp,
+      instagram: formattedIg,
+      email: cleanEmail,
+      avatarUrl: '',
+      coverUrl: '',
+      featuredVideoTitle: `Apresentação — ${trimmedName}`,
+      featuredVideoSubtitle: trimmedRole,
+      featuredVideoDuration: '01:00',
+      videos: [
+        {
+          id: `vid-${Date.now()}`,
+          title: `${trimmedName} — ${trimmedRole}`,
+          subtitle: 'Apresentação do parceiro',
+          imageUrl: '',
+          duration: '01:00',
+          tag: 'Apresentação',
+        },
+      ],
+      gallery: [
+        {
+          id: `img-${Date.now()}`,
+          title: `${trimmedName} — Portfólio`,
+          subtitle: trimmedRole,
+          imageUrl: '',
+        },
+      ],
+      services: [
+        `Consultoria e atendimento em ${trimmedRole}`,
+        'Projetos sob medida integrados com tecnologia e design',
+        'Suporte direto via WhatsApp',
+      ],
+      isCustom: true,
+    };
+
+    onAddPartner(newPartner);
+    setName('');
+    setRole('');
+    setWhatsapp('');
+    setInstagram('');
+    setDescription('');
+    setEmail('');
+    onClose();
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="add-partner-title"
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 backdrop-blur-xs flex items-center justify-center p-gutter-md md:p-gutter-lg"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-lg rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg max-h-[90vh] overflow-y-auto"
+      >
+        <div className="flex items-center justify-between gap-gutter-md">
+          <h3
+            id="add-partner-title"
+            className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+          >
+            Adicionar Amigo Parceiro
+          </h3>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar formulário"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:opacity-90 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              close
+            </span>
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md">
+          <div className="flex flex-col gap-gutter-xs">
+            <label
+              htmlFor="partner-name"
+              className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+            >
+              Nome do Parceiro
+            </label>
+            <input
+              id="partner-name"
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Ex: Lucas Almeida"
+              className="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+            />
+          </div>
+
+          <div className="flex flex-col gap-gutter-xs">
+            <label
+              htmlFor="partner-role"
+              className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+            >
+              Especialidade
+            </label>
+            <input
+              id="partner-role"
+              type="text"
+              required
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              placeholder="Ex: Fotografia & Drone"
+              className="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div className="flex flex-col gap-gutter-xs">
+              <label
+                htmlFor="partner-phone"
+                className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+              >
+                WhatsApp
+              </label>
+              <input
+                id="partner-phone"
+                type="text"
+                required
+                value={whatsapp}
+                onChange={(e) => setWhatsapp(e.target.value)}
+                placeholder="(82) 99999-9999"
+                className="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+              />
+            </div>
+
+            <div className="flex flex-col gap-gutter-xs">
+              <label
+                htmlFor="partner-ig"
+                className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+              >
+                Instagram
+              </label>
+              <input
+                id="partner-ig"
+                type="text"
+                value={instagram}
+                onChange={(e) => setInstagram(e.target.value)}
+                placeholder="@parceiro"
+                className="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-gutter-xs">
+            <label
+              htmlFor="partner-email"
+              className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+            >
+              E-mail (opcional)
+            </label>
+            <input
+              id="partner-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="contato@parceiro.com.br"
+              className="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+            />
+          </div>
+
+          <div className="flex flex-col gap-gutter-xs">
+            <label
+              htmlFor="partner-description"
+              className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+            >
+              Descrição dos serviços (opcional)
+            </label>
+            <textarea
+              id="partner-description"
+              rows={2}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Breve resumo dos serviços oferecidos..."
+              className="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary resize-none"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              check
+            </span>
+            <span>Salvar Parceiro</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}

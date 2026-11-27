@@ -1,0 +1,621 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parceiros — Anderson Programador</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6cc7aa3fc96764e5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#0077FF',
+        'brand-gold': '#F59E0B',
+        'light-primary': '#0058BF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#006FEF',
+        'light-on-primary-container': '#FEFCFF',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA619',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#9F3C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#151B2B',
+        'light-surface': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FD',
+        'light-surface-container-highest': '#DDE2F8',
+        'light-on-surface': '#151B2B',
+        'light-on-surface-variant': '#414755',
+        'light-outline': '#727786',
+        'light-outline-variant': '#C1C6D7',
+        'dark-primary': '#AEC6FF',
+        'dark-on-primary': '#002E6A',
+        'dark-primary-container': '#4F8EFF',
+        'dark-on-primary-container': '#001130',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#5B3800',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#0D1322',
+        'dark-on-background': '#DDE2F8',
+        'dark-surface': '#0D1322',
+        'dark-surface-container-lowest': '#080E1D',
+        'dark-surface-container-low': '#151B2B',
+        'dark-surface-container': '#191F2F',
+        'dark-surface-container-high': '#242A3A',
+        'dark-surface-container-highest': '#2F3445',
+        'dark-on-surface': '#DDE2F8',
+        'dark-on-surface-variant': '#C1C6D7',
+        'dark-outline': '#8B90A1',
+        'dark-outline-variant': '#414755',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface dark:bg-dark-surface">
+
+    <!-- Shared Header / Navigation -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../inicio/Inicio.html" class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">code</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Anderson Programador</span>
+            <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">Sistemas &amp; Designer Gráfico</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../inicio/Inicio.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Início</a>
+          <a href="../inicio/Inicio.html#servicos" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Serviços</a>
+          <a href="../parceiros/Parceiros.html" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary pb-gutter-xs" data-design-text-token="label-lg">Parceiros</a>
+          <a href="#contato" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Contato</a>
+        </nav>
+
+        <a href="https://wa.me/55829987696152" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg">(82) 998769-6152</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Parceiros Header -->
+      <section class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+        <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col md:flex-row md:items-end justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-md max-w-2xl">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">groups</span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">ESPAÇO PARCEIROS</span>
+            </div>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+              Amigos Parceiros
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Espaço dedicado para divulgar imagens, vídeos e contatos diretos dos profissionais parceiros que trabalham junto com Anderson Programador.
+            </p>
+          </div>
+
+          <button type="button" onclick="openAddModal()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 self-start md:self-auto shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Adicionar Parceiro</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tabs & Content -->
+      <section class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-xl">
+          <div role="tablist" aria-label="Visualização de Parceiros" class="inline-flex flex-wrap items-center gap-gutter-xs self-start p-gutter-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <button role="tab" id="tab-todos" aria-selected="true" aria-controls="panel-todos" tabindex="0" onclick="switchTab(&#39;todos&#39;)" class="tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+              <span data-design-text-token="label-lg">Todos os Parceiros</span>
+            </button>
+            <button role="tab" id="tab-imagens" aria-selected="false" aria-controls="panel-imagens" tabindex="-1" onclick="switchTab(&#39;imagens&#39;)" class="tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+              <span data-design-text-token="label-lg">Galeria de Imagens</span>
+            </button>
+            <button role="tab" id="tab-videos" aria-selected="false" aria-controls="panel-videos" tabindex="-1" onclick="switchTab(&#39;videos&#39;)" class="tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-lg">Vídeos</span>
+            </button>
+            <button role="tab" id="tab-contatos" aria-selected="false" aria-controls="panel-contatos" tabindex="-1" onclick="switchTab(&#39;contatos&#39;)" class="tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">contacts</span>
+              <span data-design-text-token="label-lg">Contatos Rápidos</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Todos os Parceiros -->
+          <div role="tabpanel" id="panel-todos" aria-labelledby="tab-todos" tabindex="0">
+            <div id="partners-grid" class="grid grid-cols-1 md:grid-cols-3 items-stretch gap-gutter-lg">
+
+              <!-- Partner 1: Carlos Mendes -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-center gap-gutter-md">
+                    <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA11mqJ4JggGd8k3Z-XlWJccmhfrmFIrbua3ej7WvHQlI66PQQKB0V8XKogJn3JeO9eXlAaD9wWdbRhRJ1mHMrHmXX3_z-AfGz8fgRHcLnilWMj1N0hQJL352hPwJgtbLsbJYlenTEWZpVlQbR3CfeYvm7s0Uxqx8cx1kt9g6VrUaWfIJCh9M9ud2TcrcC3OoAxEXfxqG-X0ji6R4TTUykbQQBGbJUoDUoyZEeh_kcBBWWy3M1KAGI" alt="Carlos Mendes" class="w-full h-full object-cover" data-stitch-original-src="a1a2723d0bfc3e28===../../images/avatar_carlos.jpg">
+                    </div>
+                    <div>
+                      <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Carlos Mendes</h2>
+                      <p class="font-body text-body-md text-light-secondary dark:text-dark-secondary" data-design-text-token="body-md">Produtora Audiovisual</p>
+                    </div>
+                  </header>
+
+                  <div class="relative rounded overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsDpi-gGZIWQKSeKg_l7qSjoqjQV7VNeW9vP5gDjfChth4owRpu5BLacIxsfWjIw6iyeZtgHiKmSAecfTaIzhe85NscKJVbDyhpupYLiZtjGxpSRY6juQsmlfTbUp08TYw-pmHojRehAtv1V5YF0tCqipYY70LXKZR9XO2XPqwE9WZkkp0ChAf1O_uf1xMo6hVVayVa2wwStP9p0GafqFYS3qUXnaxyiAZoGVUj115z3xjzoQvtLxffjBoAZACnQ" alt="Estúdio de vídeo de Carlos Mendes" class="w-full h-48 object-cover" data-stitch-original-src="951d46e664307201===../../images/partner_video_studio.jpg">
+                    <button type="button" onclick="openMediaModal(&#39;video&#39;, &#39;Carlos Mendes — Vídeo Institucional&#39;, &#39;../../images/partner_video_studio.jpg&#39;)" aria-label="Assistir vídeo de Carlos Mendes" class="absolute bottom-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:opacity-90">
+                      <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">play_circle</span>
+                      <span data-design-text-token="label-sm">Assistir Vídeo</span>
+                    </button>
+                  </div>
+
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                    Gravação de vídeos comerciais, reels para empresas e cobertura fotográfica de eventos.
+                  </p>
+
+                  <div class="flex flex-col gap-gutter-xs p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">WhatsApp</span>
+                      <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">(82) 99914-3320</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Instagram</span>
+                      <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">@carlosmendes.rec</span>
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <a href="https://wa.me/5582999143320" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:opacity-90">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">WhatsApp</span>
+                  </a>
+                  <button type="button" onclick="openMediaModal(&#39;image&#39;, &#39;Portfólio Carlos Mendes&#39;, &#39;../../images/partner_video_studio.jpg&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:opacity-90">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo</span>
+                    <span data-design-text-token="label-lg">Fotos</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Partner 2: Juliana Costa -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-center gap-gutter-md">
+                    <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVUfQcw4PIi5xFzoWmakZWggNlr7w0MT8K-ZAU7iq3LHl92xLWCj-Xr53x_ALLPHRyhlTR649b61SLxFvwQVzv0L7yNJKcu2-dWi52jnnPBAXKjHE7kzjnvvQaH8RaeJtxb1PBGHnLScB5OKYfNRYMxu8lLKxX50Wf-kvcjMualyzMsOFblmCnZyghHS_6RcKq68VcEGVHPjU99XNIQnShBIQnmP7qMTyeOF4GT0Zny_Nny9aitJwFXg" alt="Juliana Costa" class="w-full h-full object-cover" data-stitch-original-src="c6c1c60a0c6afb3b===../../images/avatar_juliana.jpg">
+                    </div>
+                    <div>
+                      <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Juliana Costa</h2>
+                      <p class="font-body text-body-md text-light-secondary dark:text-dark-secondary" data-design-text-token="body-md">Marketing &amp; Tráfego Pago</p>
+                    </div>
+                  </header>
+
+                  <div class="relative rounded overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD582mlAsGzipywN3Oi8nW9qmXiwNK_w_kUnmYM0upIQowlc1S_yWkjsNqxGVQ9plbVUvx8ZTBVTja4BeTcGW9f2ZzSFiUeglMdXf0ElvbpEvrmh1-lveAfcEFFZQ7gVXkZEV5Ep16eFKw3ktY4v39VYcISpZtGVleMpzj4D4S2iyvG1huB4um9POGzHzp_rsFuIZjgq4lCBFKP6PPiJn2bI51emP-ddcl2YNTI-spMQsnOfXveNr46yowWl2MdraHY" alt="Ambiente de trabalho de Juliana Costa" class="w-full h-48 object-cover" data-stitch-original-src="3e18a43dc2725c9f===../../images/partner_marketing_desk.jpg">
+                    <button type="button" onclick="openMediaModal(&#39;video&#39;, &#39;Juliana Costa — Estratégia Digital&#39;, &#39;../../images/partner_marketing_desk.jpg&#39;)" aria-label="Assistir vídeo de Juliana Costa" class="absolute bottom-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:opacity-90">
+                      <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">play_circle</span>
+                      <span data-design-text-token="label-sm">Assistir Vídeo</span>
+                    </button>
+                  </div>
+
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                    Gestão de anúncios no Instagram e Google, posicionamento digital e funis de vendas.
+                  </p>
+
+                  <div class="flex flex-col gap-gutter-xs p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">WhatsApp</span>
+                      <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">(82) 99842-1108</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Instagram</span>
+                      <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">@julianacosta.mkt</span>
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <a href="https://wa.me/5582998421108" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:opacity-90">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">WhatsApp</span>
+                  </a>
+                  <button type="button" onclick="openMediaModal(&#39;image&#39;, &#39;Resultados Juliana Costa&#39;, &#39;../../images/partner_marketing_desk.jpg&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:opacity-90">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo</span>
+                    <span data-design-text-token="label-lg">Fotos</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Partner 3: Rafael Oliveira -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-center gap-gutter-md">
+                    <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCz0wX0W0aQ0Rw2xyIJtxmoY_8WxngE4miWBFHwTE2Moxw4eLC7TrHRoa0yTYQ4y-ZeFvjJTtX2NR-AHx6uapKhVVbXVQDijTfu4euYlVITCXoUNfr5WHa1sl4zmonxTzw0RPxPfmU1Y7Z7XtuX6umGK_tuxajff5nj7lGR8yg_--KmUM0b91aqj9ycUDGN553OJmJJRsXnHe5kw5GqMsxq_XrRNRn_OaPe1GRy7YnmPW77ppSfjc" alt="Rafael Oliveira" class="w-full h-full object-cover" data-stitch-original-src="d5b6f9ee9fdde911===../../images/avatar_rafael.jpg">
+                    </div>
+                    <div>
+                      <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Rafael Oliveira</h2>
+                      <p class="font-body text-body-md text-light-secondary dark:text-dark-secondary" data-design-text-token="body-md">Gráfica &amp; Impressão</p>
+                    </div>
+                  </header>
+
+                  <div class="relative rounded overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqLRrATRkhj2TLNARCcw_o1B8OBlQfMosHm7GwX3x3upiXP3XDcFtw7NtitZErFaL3lvjf3xW6dT3TPKaNaVUKYOsIm9_rv2fBQB5_vtxl30DXg1V-9McxyjYDs4HXbVBoQdTVuxt3kQkATiY89P3JL3waG5Das2FL8OoLDUxwEBvfPme0W-xI3JTYcOf3QzZU5B_XPT3BHrOJgZa4-1Jp3MlEjFNykSfBoh0pyjunDkKv3f97S_Pyhp2_qOI3ZHg" alt="Materiais impressos da gráfica de Rafael Oliveira" class="w-full h-48 object-cover" data-stitch-original-src="f7b548e3876fd8ca===../../images/partner_grafica_print.jpg">
+                    <button type="button" onclick="openMediaModal(&#39;video&#39;, &#39;Rafael Oliveira — Impressão de Alta Qualidade&#39;, &#39;../../images/partner_grafica_print.jpg&#39;)" aria-label="Assistir vídeo de Rafael Oliveira" class="absolute bottom-gutter-sm right-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:opacity-90">
+                      <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">play_circle</span>
+                      <span data-design-text-token="label-sm">Assistir Vídeo</span>
+                    </button>
+                  </div>
+
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                    Impressão de cartões, banners, lonas, adesivos e embalagens personalizadas com entrega rápida.
+                  </p>
+
+                  <div class="flex flex-col gap-gutter-xs p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">WhatsApp</span>
+                      <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">(82) 99755-8841</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Instagram</span>
+                      <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">@rafaelgrafica.al</span>
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <a href="https://wa.me/5582997558841" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:opacity-90">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">WhatsApp</span>
+                  </a>
+                  <button type="button" onclick="openMediaModal(&#39;image&#39;, &#39;Materiais Rafael Oliveira&#39;, &#39;../../images/partner_grafica_print.jpg&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:opacity-90">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo</span>
+                    <span data-design-text-token="label-lg">Fotos</span>
+                  </button>
+                </footer>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Panel 2: Galeria de Imagens -->
+          <div role="tabpanel" id="panel-imagens" aria-labelledby="tab-imagens" tabindex="0" hidden>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              <div onclick="openMediaModal(&#39;image&#39;, &#39;Carlos Mendes — Estúdio Audiovisual&#39;, &#39;../../images/partner_video_studio.jpg&#39;)" class="cursor-pointer rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsDpi-gGZIWQKSeKg_l7qSjoqjQV7VNeW9vP5gDjfChth4owRpu5BLacIxsfWjIw6iyeZtgHiKmSAecfTaIzhe85NscKJVbDyhpupYLiZtjGxpSRY6juQsmlfTbUp08TYw-pmHojRehAtv1V5YF0tCqipYY70LXKZR9XO2XPqwE9WZkkp0ChAf1O_uf1xMo6hVVayVa2wwStP9p0GafqFYS3qUXnaxyiAZoGVUj115z3xjzoQvtLxffjBoAZACnQ" alt="Estúdio Audiovisual" class="w-full h-56 object-cover rounded" data-stitch-original-src="951d46e664307201===../../images/partner_video_studio.jpg">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Carlos Mendes — Bastidores</span>
+              </div>
+              <div onclick="openMediaModal(&#39;image&#39;, &#39;Juliana Costa — Campanha Digital&#39;, &#39;../../images/partner_marketing_desk.jpg&#39;)" class="cursor-pointer rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD582mlAsGzipywN3Oi8nW9qmXiwNK_w_kUnmYM0upIQowlc1S_yWkjsNqxGVQ9plbVUvx8ZTBVTja4BeTcGW9f2ZzSFiUeglMdXf0ElvbpEvrmh1-lveAfcEFFZQ7gVXkZEV5Ep16eFKw3ktY4v39VYcISpZtGVleMpzj4D4S2iyvG1huB4um9POGzHzp_rsFuIZjgq4lCBFKP6PPiJn2bI51emP-ddcl2YNTI-spMQsnOfXveNr46yowWl2MdraHY" alt="Campanha Digital" class="w-full h-56 object-cover rounded" data-stitch-original-src="3e18a43dc2725c9f===../../images/partner_marketing_desk.jpg">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Juliana Costa — Estratégia</span>
+              </div>
+              <div onclick="openMediaModal(&#39;image&#39;, &#39;Rafael Oliveira — Impressos&#39;, &#39;../../images/partner_grafica_print.jpg&#39;)" class="cursor-pointer rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqLRrATRkhj2TLNARCcw_o1B8OBlQfMosHm7GwX3x3upiXP3XDcFtw7NtitZErFaL3lvjf3xW6dT3TPKaNaVUKYOsIm9_rv2fBQB5_vtxl30DXg1V-9McxyjYDs4HXbVBoQdTVuxt3kQkATiY89P3JL3waG5Das2FL8OoLDUxwEBvfPme0W-xI3JTYcOf3QzZU5B_XPT3BHrOJgZa4-1Jp3MlEjFNykSfBoh0pyjunDkKv3f97S_Pyhp2_qOI3ZHg" alt="Impressos" class="w-full h-56 object-cover rounded" data-stitch-original-src="f7b548e3876fd8ca===../../images/partner_grafica_print.jpg">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Rafael Oliveira — Gráfica</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Vídeos -->
+          <div role="tabpanel" id="panel-videos" aria-labelledby="tab-videos" tabindex="0" hidden>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              <div onclick="openMediaModal(&#39;video&#39;, &#39;Carlos Mendes — Showreel 2026&#39;, &#39;../../images/partner_video_studio.jpg&#39;)" class="cursor-pointer rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="relative">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsDpi-gGZIWQKSeKg_l7qSjoqjQV7VNeW9vP5gDjfChth4owRpu5BLacIxsfWjIw6iyeZtgHiKmSAecfTaIzhe85NscKJVbDyhpupYLiZtjGxpSRY6juQsmlfTbUp08TYw-pmHojRehAtv1V5YF0tCqipYY70LXKZR9XO2XPqwE9WZkkp0ChAf1O_uf1xMo6hVVayVa2wwStP9p0GafqFYS3qUXnaxyiAZoGVUj115z3xjzoQvtLxffjBoAZACnQ" alt="Vídeo Carlos Mendes" class="w-full h-56 object-cover rounded" data-stitch-original-src="951d46e664307201===../../images/partner_video_studio.jpg">
+                  <span class="material-symbols-outlined text-display-lg text-light-secondary dark:text-dark-secondary absolute inset-0 m-auto w-12 h-12 flex items-center justify-center" aria-hidden="true">play_circle</span>
+                </div>
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Carlos Mendes — Showreel</span>
+              </div>
+              <div onclick="openMediaModal(&#39;video&#39;, &#39;Juliana Costa — Cases de Tráfego&#39;, &#39;../../images/partner_marketing_desk.jpg&#39;)" class="cursor-pointer rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="relative">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD582mlAsGzipywN3Oi8nW9qmXiwNK_w_kUnmYM0upIQowlc1S_yWkjsNqxGVQ9plbVUvx8ZTBVTja4BeTcGW9f2ZzSFiUeglMdXf0ElvbpEvrmh1-lveAfcEFFZQ7gVXkZEV5Ep16eFKw3ktY4v39VYcISpZtGVleMpzj4D4S2iyvG1huB4um9POGzHzp_rsFuIZjgq4lCBFKP6PPiJn2bI51emP-ddcl2YNTI-spMQsnOfXveNr46yowWl2MdraHY" alt="Vídeo Juliana Costa" class="w-full h-56 object-cover rounded" data-stitch-original-src="3e18a43dc2725c9f===../../images/partner_marketing_desk.jpg">
+                  <span class="material-symbols-outlined text-display-lg text-light-secondary dark:text-dark-secondary absolute inset-0 m-auto w-12 h-12 flex items-center justify-center" aria-hidden="true">play_circle</span>
+                </div>
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Juliana Costa — Cases</span>
+              </div>
+              <div onclick="openMediaModal(&#39;video&#39;, &#39;Rafael Oliveira — Acabamentos Gráficos&#39;, &#39;../../images/partner_grafica_print.jpg&#39;)" class="cursor-pointer rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="relative">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqLRrATRkhj2TLNARCcw_o1B8OBlQfMosHm7GwX3x3upiXP3XDcFtw7NtitZErFaL3lvjf3xW6dT3TPKaNaVUKYOsIm9_rv2fBQB5_vtxl30DXg1V-9McxyjYDs4HXbVBoQdTVuxt3kQkATiY89P3JL3waG5Das2FL8OoLDUxwEBvfPme0W-xI3JTYcOf3QzZU5B_XPT3BHrOJgZa4-1Jp3MlEjFNykSfBoh0pyjunDkKv3f97S_Pyhp2_qOI3ZHg" alt="Vídeo Rafael Oliveira" class="w-full h-56 object-cover rounded" data-stitch-original-src="f7b548e3876fd8ca===../../images/partner_grafica_print.jpg">
+                  <span class="material-symbols-outlined text-display-lg text-light-secondary dark:text-dark-secondary absolute inset-0 m-auto w-12 h-12 flex items-center justify-center" aria-hidden="true">play_circle</span>
+                </div>
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Rafael Oliveira — Produção</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Contatos Rápidos -->
+          <div role="tabpanel" id="panel-contatos" aria-labelledby="tab-contatos" tabindex="0" hidden>
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA11mqJ4JggGd8k3Z-XlWJccmhfrmFIrbua3ej7WvHQlI66PQQKB0V8XKogJn3JeO9eXlAaD9wWdbRhRJ1mHMrHmXX3_z-AfGz8fgRHcLnilWMj1N0hQJL352hPwJgtbLsbJYlenTEWZpVlQbR3CfeYvm7s0Uxqx8cx1kt9g6VrUaWfIJCh9M9ud2TcrcC3OoAxEXfxqG-X0ji6R4TTUykbQQBGbJUoDUoyZEeh_kcBBWWy3M1KAGI" alt="Carlos Mendes" class="w-12 h-12 rounded-full object-cover shrink-0" data-stitch-original-src="a1a2723d0bfc3e28===../../images/avatar_carlos.jpg">
+                  <div>
+                    <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Carlos Mendes — Produtora Audiovisual</h3>
+                    <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">(82) 99914-3320 • @carlosmendes.rec</p>
+                  </div>
+                </div>
+                <a href="https://wa.me/5582999143320" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-lg">Chamar no WhatsApp</span>
+                </a>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVUfQcw4PIi5xFzoWmakZWggNlr7w0MT8K-ZAU7iq3LHl92xLWCj-Xr53x_ALLPHRyhlTR649b61SLxFvwQVzv0L7yNJKcu2-dWi52jnnPBAXKjHE7kzjnvvQaH8RaeJtxb1PBGHnLScB5OKYfNRYMxu8lLKxX50Wf-kvcjMualyzMsOFblmCnZyghHS_6RcKq68VcEGVHPjU99XNIQnShBIQnmP7qMTyeOF4GT0Zny_Nny9aitJwFXg" alt="Juliana Costa" class="w-12 h-12 rounded-full object-cover shrink-0" data-stitch-original-src="c6c1c60a0c6afb3b===../../images/avatar_juliana.jpg">
+                  <div>
+                    <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Juliana Costa — Marketing &amp; Tráfego Pago</h3>
+                    <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">(82) 99842-1108 • @julianacosta.mkt</p>
+                  </div>
+                </div>
+                <a href="https://wa.me/5582998421108" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-lg">Chamar no WhatsApp</span>
+                </a>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCz0wX0W0aQ0Rw2xyIJtxmoY_8WxngE4miWBFHwTE2Moxw4eLC7TrHRoa0yTYQ4y-ZeFvjJTtX2NR-AHx6uapKhVVbXVQDijTfu4euYlVITCXoUNfr5WHa1sl4zmonxTzw0RPxPfmU1Y7Z7XtuX6umGK_tuxajff5nj7lGR8yg_--KmUM0b91aqj9ycUDGN553OJmJJRsXnHe5kw5GqMsxq_XrRNRn_OaPe1GRy7YnmPW77ppSfjc" alt="Rafael Oliveira" class="w-12 h-12 rounded-full object-cover shrink-0" data-stitch-original-src="d5b6f9ee9fdde911===../../images/avatar_rafael.jpg">
+                  <div>
+                    <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Rafael Oliveira — Gráfica &amp; Impressão</h3>
+                    <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">(82) 99755-8841 • @rafaelgrafica.al</p>
+                  </div>
+                </div>
+                <a href="https://wa.me/5582997558841" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-lg">Chamar no WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contato CTA -->
+      <section id="contato" class="max-w-6xl mx-auto px-page-margin pb-section">
+        <div class="p-gutter-xl rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-xl">
+            <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">QUER SER PARCEIRO?</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+              Divulgue suas fotos, vídeos e contato aqui
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Envie seu material pelo WhatsApp para fazer parte da rede de amigos parceiros do Anderson Programador.
+            </p>
+          </div>
+          <a href="https://wa.me/55829987696152?text=Olá%20Anderson,%20quero%20participar%20do%20espaço%20Parceiros" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span class="tabular-nums" data-design-text-token="label-lg">WhatsApp (82) 998769-6152</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Anderson Programador</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">• Tecnologia, Criatividade e Inovação</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../inicio/Inicio.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="body-md">Início</a>
+          <a href="../parceiros/Parceiros.html" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="body-md">Parceiros</a>
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">(82) 998769-6152</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Media Lightbox Modal -->
+  <div id="media-modal" class="hidden fixed inset-0 z-50 bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-3xl rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h3 id="media-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Mídia do Parceiro</h3>
+        <button type="button" onclick="closeMediaModal()" aria-label="Fechar mídia" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="relative rounded-md overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+        <img id="media-modal-img" src alt class="w-full max-h-96 object-cover">
+        <div id="media-modal-video-bar" class="hidden p-gutter-md bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">play_arrow</span>
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Reproduzindo apresentação em vídeo do parceiro</span>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">01:24</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Partner Modal -->
+  <div id="add-modal" class="hidden fixed inset-0 z-50 bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-lg rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Adicionar Amigo Parceiro</h3>
+        <button type="button" onclick="closeAddModal()" aria-label="Fechar formulário" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="handleAddPartner(event)" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="partner-name" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Nome do Parceiro</label>
+          <input id="partner-name" type="text" required placeholder="Ex: Lucas Almeida" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="partner-role" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Especialidade</label>
+          <input id="partner-role" type="text" required placeholder="Ex: Fotografia &amp; Drone" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="partner-phone" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">WhatsApp</label>
+            <input id="partner-phone" type="text" required placeholder="(82) 99999-9999" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="partner-ig" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Instagram</label>
+            <input id="partner-ig" type="text" placeholder="@parceiro" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+          </div>
+        </div>
+        <button type="submit" class="mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+          <span data-design-text-token="label-lg">Salvar Parceiro</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabId) {
+      var tabs = ['todos', 'imagens', 'videos', 'contatos'];
+      tabs.forEach(function (id) {
+        var btn = document.getElementById('tab-' + id);
+        var panel = document.getElementById('panel-' + id);
+        var isSelected = id === tabId;
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+        if (isSelected) {
+          btn.classList.add('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+          btn.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          panel.removeAttribute('hidden');
+        } else {
+          btn.classList.remove('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+          btn.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function openMediaModal(type, title, imgSrc) {
+      var modal = document.getElementById('media-modal');
+      document.getElementById('media-modal-title').textContent = title;
+      document.getElementById('media-modal-img').src = imgSrc;
+      var videoBar = document.getElementById('media-modal-video-bar');
+      if (type === 'video') {
+        videoBar.classList.remove('hidden');
+      } else {
+        videoBar.classList.add('hidden');
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeMediaModal() {
+      document.getElementById('media-modal').classList.add('hidden');
+    }
+
+    function openAddModal() {
+      document.getElementById('add-modal').classList.remove('hidden');
+    }
+
+    function closeAddModal() {
+      document.getElementById('add-modal').classList.add('hidden');
+    }
+
+    function handleAddPartner(e) {
+      e.preventDefault();
+      var name = document.getElementById('partner-name').value;
+      var role = document.getElementById('partner-role').value;
+      var phone = document.getElementById('partner-phone').value;
+      var ig = document.getElementById('partner-ig').value || '@parceiro';
+      var grid = document.getElementById('partners-grid');
+      var card = document.createElement('article');
+      card.className = 'h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant';
+      card.innerHTML =
+        '<div class="flex flex-col gap-gutter-md">' +
+        '  <header class="flex items-center gap-gutter-md">' +
+        '    <div class="w-12 h-12 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md">person</span></div>' +
+        '    <div><h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">' + name + '</h2><p class="font-body text-body-md text-light-secondary dark:text-dark-secondary">' + role + '</p></div>' +
+        '  </header>' +
+        '  <div class="flex flex-col gap-gutter-xs p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">' +
+        '    <div class="flex items-center justify-between gap-gutter-sm"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">WhatsApp</span><span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">' + phone + '</span></div>' +
+        '    <div class="flex items-center justify-between gap-gutter-sm"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Instagram</span><span class="font-label text-label-sm text-light-primary dark:text-dark-primary">' + ig + '</span></div>' +
+        '  </div>' +
+        '</div>' +
+        '<footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">' +
+        '  <a href="https://wa.me/55' + phone.replace(/\D/g, '') + '" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg"><span class="material-symbols-outlined text-title-md">chat</span><span>WhatsApp</span></a>' +
+        '</footer>';
+      grid.appendChild(card);
+      closeAddModal();
+      e.target.reset();
+    }
+  </script>
+
+
+</body></html>
