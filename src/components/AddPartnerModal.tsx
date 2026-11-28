@@ -4,7 +4,7 @@ import type { Partner } from '../data/partners';
 interface AddPartnerModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onAddPartner: (partner: Partner) => void;
+  onAddPartner: (partner: Partner) => Promise<void>;
 }
 
 export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerModalProps) {
@@ -14,26 +14,34 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
   const [instagram, setInstagram] = useState('');
   const [description, setDescription] = useState('');
   const [email, setEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
+    setErrorMessage(null);
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && !isSubmitting) {
         onClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, isSubmitting, onClose]);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     const trimmedName = name.trim();
     const trimmedRole = role.trim();
     const trimmedWhatsapp = whatsapp.trim();
     if (!trimmedName || !trimmedRole || !trimmedWhatsapp) return;
+
+    if (trimmedWhatsapp.replace(/\D/g, '').length < 8) {
+      setErrorMessage('Informe um número de WhatsApp válido com DDD.');
+      return;
+    }
 
     const cleanSlug = trimmedName
       .toLowerCase()
@@ -98,14 +106,26 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
       isCustom: true,
     };
 
-    onAddPartner(newPartner);
-    setName('');
-    setRole('');
-    setWhatsapp('');
-    setInstagram('');
-    setDescription('');
-    setEmail('');
-    onClose();
+    try {
+      setIsSubmitting(true);
+      setErrorMessage(null);
+      await onAddPartner(newPartner);
+      setName('');
+      setRole('');
+      setWhatsapp('');
+      setInstagram('');
+      setDescription('');
+      setEmail('');
+      onClose();
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível salvar o parceiro. Tente novamente.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -247,14 +267,24 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
             />
           </div>
 
+          {errorMessage && (
+            <p
+              role="alert"
+              className="px-gutter-md py-gutter-sm rounded bg-light-error/10 dark:bg-dark-error/15 border border-light-error/40 dark:border-dark-error/40 text-light-error dark:text-dark-error font-body text-body-md"
+            >
+              {errorMessage}
+            </p>
+          )}
+
           <button
             type="submit"
-            className="mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change cursor-pointer"
+            disabled={isSubmitting}
+            className="mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               check
             </span>
-            <span>Salvar Parceiro</span>
+            <span>{isSubmitting ? 'Salvando...' : 'Salvar Parceiro'}</span>
           </button>
         </form>
       </div>

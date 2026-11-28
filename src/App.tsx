@@ -4,16 +4,16 @@ import { Footer } from './components/Footer';
 import { Header, type AppView } from './components/Header';
 import { MediaModal, type MediaModalState } from './components/MediaModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
-import { loadPartners, saveCustomPartners, type Partner } from './data/partners';
+import { INITIAL_PARTNERS, type Partner } from './data/partners';
 import { HomePage } from './pages/HomePage';
 import { PartnerDetailPage } from './pages/PartnerDetailPage';
 import { PartnersPage } from './pages/PartnersPage';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<AppView>('inicio');
-  const [partners, setPartners] = useState<Partner[]>(() => loadPartners());
+  const [partners, setPartners] = useState<Partner[]>(INITIAL_PARTNERS);
   const [selectedPartnerId, setSelectedPartnerId] = useState<string>(
-    () => loadPartners()[0]?.id ?? 'carlos-mendes'
+    INITIAL_PARTNERS[0]?.id ?? 'carlos-mendes'
   );
   const [pendingAnchor, setPendingAnchor] = useState<string | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -21,6 +21,27 @@ export default function App() {
 
   const selectedPartner =
     partners.find((p) => p.id === selectedPartnerId) ?? partners[0];
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/partners')
+      .then(async (res) => {
+        if (!res.ok) return null;
+        return (await res.json()) as { partners?: Partner[] };
+      })
+      .then((data) => {
+        if (active && data?.partners && data.partners.length > 0) {
+          setPartners(data.partners);
+        }
+      })
+      .catch(() => {
+        // Keep initial catalog if network is temporarily unavailable
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (currentView === 'inicio') {
@@ -60,12 +81,24 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleAddPartner = (newPartner: Partner) => {
-    setPartners((prev) => {
-      const updated = [...prev, newPartner];
-      saveCustomPartners(updated);
-      return updated;
+  const handleAddPartner = async (newPartner: Partner) => {
+    const response = await fetch('/api/partners', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newPartner),
     });
+
+    const data = (await response.json().catch(() => ({}))) as {
+      partner?: Partner;
+      error?: string;
+    };
+
+    if (!response.ok || !data.partner) {
+      throw new Error(data.error || 'Não foi possível salvar o parceiro.');
+    }
+
+    const created = data.partner;
+    setPartners((prev) => [...prev, created]);
   };
 
   const handleOpenMedia = (media: Omit<MediaModalState, 'isOpen'>) => {
