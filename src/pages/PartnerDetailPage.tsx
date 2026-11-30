@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { buildWhatsAppUrl, type Partner } from '../data/partners';
 import { ResilientImage } from '../components/ResilientImage';
 import type { MediaModalState } from '../components/MediaModal';
+import {
+  downloadMediaAsset,
+  downloadPartnerVCard,
+} from '../utils/download';
 
 interface PartnerDetailPageProps {
   partner: Partner;
@@ -223,32 +227,54 @@ export function PartnerDetailPage({
 
             <div className="grid grid-cols-2 md:grid-cols-3 items-stretch gap-gutter-sm md:gap-gutter-lg">
               {partner.gallery.map((photo) => (
-                <button
+                <article
                   key={photo.id}
-                  type="button"
-                  onClick={() =>
-                    onOpenMedia({
-                      type: 'image',
-                      title: `${partner.name} — ${photo.title}`,
-                      imageUrl: photo.imageUrl || partner.coverUrl,
-                    })
-                  }
-                  className="text-left h-full flex flex-col gap-gutter-sm p-gutter-sm md:p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer"
+                  className="h-full flex flex-col justify-between gap-gutter-sm p-gutter-sm md:p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"
                 >
-                  <ResilientImage
-                    src={photo.imageUrl || partner.coverUrl}
-                    alt={photo.title}
-                    className="w-full h-32 md:h-52 object-cover rounded"
-                    fallbackIcon="photo"
-                    fallbackLabel={photo.title}
-                  />
-                  <span className="font-headline text-body-md md:text-title-md font-semibold text-light-on-surface dark:text-dark-on-surface">
-                    {photo.title}
-                  </span>
-                  <span className="font-body text-label-sm md:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    {photo.subtitle}
-                  </span>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenMedia({
+                        type: 'image',
+                        title: `${partner.name} — ${photo.title}`,
+                        imageUrl: photo.imageUrl || partner.coverUrl,
+                      })
+                    }
+                    className="text-left flex flex-col gap-gutter-sm hover:opacity-90 transition-opacity cursor-pointer"
+                  >
+                    <ResilientImage
+                      src={photo.imageUrl || partner.coverUrl}
+                      alt={photo.title}
+                      className="w-full h-32 md:h-52 object-cover rounded"
+                      fallbackIcon="photo"
+                      fallbackLabel={photo.title}
+                    />
+                    <span className="font-headline text-body-md md:text-title-md font-semibold text-light-on-surface dark:text-dark-on-surface">
+                      {photo.title}
+                    </span>
+                    <span className="font-body text-label-sm md:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      {photo.subtitle}
+                    </span>
+                  </button>
+
+                  <div className="pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-end">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        downloadMediaAsset(
+                          photo.imageUrl || partner.coverUrl,
+                          `${partner.name} — ${photo.title}`
+                        )
+                      }
+                      className="inline-flex items-center gap-gutter-xs px-gutter-sm md:px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:opacity-90 cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                        download
+                      </span>
+                      <span>Baixar</span>
+                    </button>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
@@ -337,6 +363,17 @@ export function PartnerDetailPage({
               </span>
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => downloadPartnerVCard(partner)}
+            className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change self-start whitespace-nowrap cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              download
+            </span>
+            <span>Baixar Contato (.vcf)</span>
+          </button>
         </div>
 
         <div

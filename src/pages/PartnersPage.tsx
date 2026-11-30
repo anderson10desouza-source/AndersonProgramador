@@ -6,6 +6,11 @@ import {
 } from '../data/partners';
 import { ResilientImage } from '../components/ResilientImage';
 import type { MediaModalState } from '../components/MediaModal';
+import {
+  downloadMediaAsset,
+  downloadPartnersCsv,
+  downloadPartnerVCard,
+} from '../utils/download';
 
 type PartnersTab = 'todos' | 'imagens' | 'videos' | 'contatos';
 
@@ -305,32 +310,51 @@ export function PartnersPage({
             <div role="tabpanel" aria-labelledby="tab-imagens">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
                 {allGalleryItems.map((item) => (
-                  <button
+                  <article
                     key={item.id}
-                    type="button"
-                    onClick={() =>
-                      onOpenMedia({
-                        type: 'image',
-                        title: item.displayTitle,
-                        imageUrl: item.imageUrl,
-                      })
-                    }
-                    className="text-left cursor-pointer rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors p-gutter-md flex flex-col gap-gutter-sm"
+                    className="rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm"
                   >
-                    <ResilientImage
-                      src={item.imageUrl}
-                      alt={item.displayTitle}
-                      className="w-full h-56 object-cover rounded"
-                      fallbackIcon="photo"
-                      fallbackLabel={item.partnerName}
-                    />
-                    <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
-                      {item.displayTitle}
-                    </span>
-                    <span className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      {item.subtitle}
-                    </span>
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenMedia({
+                          type: 'image',
+                          title: item.displayTitle,
+                          imageUrl: item.imageUrl,
+                        })
+                      }
+                      className="text-left cursor-pointer flex flex-col gap-gutter-sm hover:opacity-90 transition-opacity"
+                    >
+                      <ResilientImage
+                        src={item.imageUrl}
+                        alt={item.displayTitle}
+                        className="w-full h-56 object-cover rounded"
+                        fallbackIcon="photo"
+                        fallbackLabel={item.partnerName}
+                      />
+                      <span className="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+                        {item.displayTitle}
+                      </span>
+                      <span className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        {item.subtitle}
+                      </span>
+                    </button>
+
+                    <div className="pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-end">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadMediaAsset(item.imageUrl, item.displayTitle)
+                        }
+                        className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:opacity-90 cursor-pointer"
+                      >
+                        <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                          download
+                        </span>
+                        <span>Baixar</span>
+                      </button>
+                    </div>
+                  </article>
                 ))}
               </div>
             </div>
@@ -387,7 +411,23 @@ export function PartnersPage({
 
           {/* Panel 4: Contatos Rápidos */}
           {activeTab === 'contatos' && (
-            <div role="tabpanel" aria-labelledby="tab-contatos">
+            <div role="tabpanel" aria-labelledby="tab-contatos" className="flex flex-col gap-gutter-md">
+              <div className="flex items-center justify-between gap-gutter-md">
+                <span className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  {partners.length} parceiros cadastrados
+                </span>
+                <button
+                  type="button"
+                  onClick={() => downloadPartnersCsv(partners)}
+                  className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:opacity-90 whitespace-nowrap cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    download
+                  </span>
+                  <span>Baixar Lista (CSV)</span>
+                </button>
+              </div>
+
               <div className="flex flex-col gap-gutter-md">
                 {partners.map((partner) => (
                   <div
@@ -417,7 +457,19 @@ export function PartnersPage({
                       </div>
                     </button>
 
-                    <div className="flex items-center gap-gutter-sm shrink-0">
+                    <div className="flex flex-wrap items-center gap-gutter-sm shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => downloadPartnerVCard(partner)}
+                        aria-label={`Baixar contato de ${partner.name}`}
+                        className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:opacity-90 whitespace-nowrap cursor-pointer"
+                      >
+                        <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                          download
+                        </span>
+                        <span>Baixar Contato</span>
+                      </button>
+
                       <button
                         type="button"
                         onClick={() => onSelectPartner(partner.id)}

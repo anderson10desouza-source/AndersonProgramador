@@ -172,6 +172,62 @@ async function startServer() {
     }
   });
 
+  app.get('/api/download', async (req: Request, res: Response) => {
+    const rawUrl = sanitizeText(req.query.url, 1000);
+    const rawFilename = sanitizeText(req.query.filename, 80);
+
+    if (!rawUrl) {
+      res.status(400).json({ error: 'URL do arquivo é obrigatória.' });
+      return;
+    }
+
+    let parsedUrl: URL;
+    try {
+      parsedUrl = new URL(rawUrl);
+    } catch {
+      res.status(400).json({ error: 'URL inválida.' });
+      return;
+    }
+
+    if (
+      parsedUrl.protocol !== 'https:' ||
+      parsedUrl.hostname !== 'lh3.googleusercontent.com'
+    ) {
+      res.status(400).json({ error: 'Origem de arquivo não permitida.' });
+      return;
+    }
+
+    const safeFilename =
+      rawFilename.replace(/[^a-zA-Z0-9._-]/g, '-').replace(/^-+/, '') ||
+      'midia-parceiro.jpg';
+
+    try {
+      const upstream = await fetch(parsedUrl.toString(), {
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!upstream.ok) {
+        res.status(502).json({ error: 'Não foi possível obter a mídia.' });
+        return;
+      }
+
+      const contentType = upstream.headers.get('content-type') || '';
+      if (!contentType.startsWith('image/') && !contentType.startsWith('video/')) {
+        res.status(400).json({ error: 'Tipo de conteúdo inválido.' });
+        return;
+      }
+
+      const buffer = Buffer.from(await upstream.arrayBuffer());
+      res.setHeader('Content-Type', contentType);
+      res.setHeader(
+        'Content-Disposition',
+        `attachment; filename="${safeFilename}"`
+      );
+      res.send(buffer);
+    } catch {
+      res.status(502).json({ error: 'Erro ao baixar arquivo.' });
+    }
+  });
+
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

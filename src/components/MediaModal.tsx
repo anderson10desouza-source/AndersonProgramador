@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { downloadMediaAsset } from '../utils/download';
 import { ResilientImage } from './ResilientImage';
 
 export interface MediaModalState {
@@ -32,6 +33,7 @@ function formatSeconds(totalSeconds: number): string {
 export function MediaModal({ media, onClose }: MediaModalProps) {
   const [isPlaying, setIsPlaying] = useState(true);
   const [elapsed, setElapsed] = useState(0);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const totalSeconds = parseDurationSeconds(media?.duration);
 
@@ -39,6 +41,7 @@ export function MediaModal({ media, onClose }: MediaModalProps) {
     if (!media?.isOpen) return;
     setIsPlaying(true);
     setElapsed(0);
+    setIsDownloading(false);
   }, [media?.isOpen, media?.title, media?.imageUrl]);
 
   useEffect(() => {
@@ -64,6 +67,15 @@ export function MediaModal({ media, onClose }: MediaModalProps) {
 
   const progressPct = totalSeconds > 0 ? Math.min(100, (elapsed / totalSeconds) * 100) : 0;
 
+  const handleDownload = async () => {
+    try {
+      setIsDownloading(true);
+      await downloadMediaAsset(media.imageUrl, media.title);
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
   return (
     <div
       role="dialog"
@@ -83,16 +95,30 @@ export function MediaModal({ media, onClose }: MediaModalProps) {
           >
             {media.title}
           </h3>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Fechar mídia"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:opacity-90 shrink-0 cursor-pointer"
-          >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              close
-            </span>
-          </button>
+          <div className="flex items-center gap-gutter-sm shrink-0">
+            <button
+              type="button"
+              onClick={handleDownload}
+              disabled={isDownloading}
+              aria-label={`Baixar ${media.title}`}
+              className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm hover:opacity-90 whitespace-nowrap cursor-pointer disabled:opacity-60"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                download
+              </span>
+              <span>{isDownloading ? 'Baixando...' : 'Baixar'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Fechar mídia"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:opacity-90 shrink-0 cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                close
+              </span>
+            </button>
+          </div>
         </div>
 
         <div className="relative rounded-md overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
