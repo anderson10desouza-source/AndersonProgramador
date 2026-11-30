@@ -6,6 +6,7 @@ import {
 } from '../data/partners';
 import { ResilientImage } from '../components/ResilientImage';
 import type { MediaModalState } from '../components/MediaModal';
+import type { AuthUser } from '../components/AuthModal';
 import {
   downloadMediaAsset,
   downloadPartnersCsv,
@@ -19,6 +20,9 @@ interface PartnersPageProps {
   onSelectPartner: (partnerId: string) => void;
   onOpenAddModal: () => void;
   onOpenMedia: (media: Omit<MediaModalState, 'isOpen'>) => void;
+  authUser?: AuthUser | null;
+  onOpenAuthModal?: () => void;
+  onSignOut?: () => void;
 }
 
 export function PartnersPage({
@@ -26,6 +30,9 @@ export function PartnersPage({
   onSelectPartner,
   onOpenAddModal,
   onOpenMedia,
+  authUser,
+  onOpenAuthModal,
+  onSignOut,
 }: PartnersPageProps) {
   const [activeTab, setActiveTab] = useState<PartnersTab>('todos');
 
@@ -74,16 +81,58 @@ export function PartnersPage({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenAddModal}
-            className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 self-start md:self-auto shrink-0 whitespace-nowrap cursor-pointer"
-          >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              person_add
-            </span>
-            <span>Adicionar Parceiro</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-gutter-sm self-start md:self-auto shrink-0">
+            {authUser ? (
+              <div className="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+                <span
+                  className="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary"
+                  aria-hidden="true"
+                >
+                  account_circle
+                </span>
+                <span className="font-label text-label-sm max-w-[160px] truncate">
+                  {authUser.name || authUser.email}
+                </span>
+                {onSignOut && (
+                  <button
+                    type="button"
+                    onClick={onSignOut}
+                    aria-label="Sair da conta"
+                    className="inline-flex items-center gap-1 pl-gutter-sm border-l border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                      logout
+                    </span>
+                    <span>Sair</span>
+                  </button>
+                )}
+              </div>
+            ) : (
+              onOpenAuthModal && (
+                <button
+                  type="button"
+                  onClick={onOpenAuthModal}
+                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 whitespace-nowrap cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    login
+                  </span>
+                  <span>Entrar</span>
+                </button>
+              )
+            )}
+
+            <button
+              type="button"
+              onClick={onOpenAddModal}
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 whitespace-nowrap cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                person_add
+              </span>
+              <span>Adicionar Parceiro</span>
+            </button>
+          </div>
         </div>
       </section>
 

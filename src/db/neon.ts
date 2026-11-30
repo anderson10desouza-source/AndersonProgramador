@@ -12,7 +12,7 @@ import { partners, type PartnerRow } from './schema.ts';
 type NeonDb = ReturnType<typeof drizzle<typeof schema>>;
 
 const DEFAULT_NEON_REST_URL =
-  'https://ep-damp-smoke-bcer9b0l.apirest.c-16.us-east-1.aws.neon.tech/neondb/rest/v1';
+  'https://ep-rapid-wind-bdr0dqvi.apirest.c-8.us-east-2.aws.neon.tech/neondb/rest/v1';
 
 let cachedDb: NeonDb | null = null;
 let cachedConnectionString: string | null = null;
@@ -32,9 +32,16 @@ export function getDatabaseUrl(): string | null {
   return raw;
 }
 
-function getNeonRestConfig(): { baseUrl: string; token: string } | null {
-  const token = process.env.NEON_DATA_API_TOKEN?.trim();
-  if (!token || token === '""' || token.startsWith('MY_')) {
+function getNeonRestConfig(
+  userJwt?: string
+): { baseUrl: string; token: string } | null {
+  const envToken = process.env.NEON_DATA_API_TOKEN?.trim();
+  const token =
+    userJwt?.trim() ||
+    (envToken && envToken !== '""' && !envToken.startsWith('MY_')
+      ? envToken
+      : '');
+  if (!token) {
     return null;
   }
 
@@ -269,7 +276,7 @@ function mapRowToPartner(row: PartnerRow): Partner {
   };
 }
 
-export async function listPartnersFromDb(): Promise<Partner[]> {
+export async function listPartnersFromDb(userJwt?: string): Promise<Partner[]> {
   const db = getDb();
   if (db) {
     try {
@@ -287,7 +294,7 @@ export async function listPartnersFromDb(): Promise<Partner[]> {
     }
   }
 
-  const restConfig = getNeonRestConfig();
+  const restConfig = getNeonRestConfig(userJwt);
   if (restConfig) {
     try {
       const rows = await neonRestRequest<RestPartnerRow[]>(
@@ -323,7 +330,10 @@ export async function listPartnersFromDb(): Promise<Partner[]> {
   return memoryPartners;
 }
 
-export async function createPartnerInDb(input: Partner): Promise<Partner> {
+export async function createPartnerInDb(
+  input: Partner,
+  userJwt?: string
+): Promise<Partner> {
   const db = getDb();
   if (db) {
     try {
@@ -363,7 +373,7 @@ export async function createPartnerInDb(input: Partner): Promise<Partner> {
     }
   }
 
-  const restConfig = getNeonRestConfig();
+  const restConfig = getNeonRestConfig(userJwt);
   if (restConfig) {
     try {
       const inserted = await neonRestRequest<RestPartnerRow[]>(
@@ -392,7 +402,10 @@ export async function createPartnerInDb(input: Partner): Promise<Partner> {
   return saved;
 }
 
-export async function deleteCustomPartnerInDb(id: string): Promise<boolean> {
+export async function deleteCustomPartnerInDb(
+  id: string,
+  userJwt?: string
+): Promise<boolean> {
   const db = getDb();
   if (db) {
     try {
@@ -410,7 +423,7 @@ export async function deleteCustomPartnerInDb(id: string): Promise<boolean> {
     }
   }
 
-  const restConfig = getNeonRestConfig();
+  const restConfig = getNeonRestConfig(userJwt);
   if (restConfig) {
     try {
       const deleted = await neonRestRequest<RestPartnerRow[]>(

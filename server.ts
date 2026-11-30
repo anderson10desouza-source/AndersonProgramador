@@ -9,6 +9,11 @@ import {
   deleteCustomPartnerInDb,
   listPartnersFromDb,
 } from './src/db/neon.ts';
+import {
+  signInWithNeonAuth,
+  signUpWithNeonAuth,
+  verifyNeonJwt,
+} from './src/db/neonAuth.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -26,6 +31,15 @@ function isSafeHttpsUrl(value: string): boolean {
   } catch {
     return false;
   }
+}
+
+function extractBearerToken(req: Request): string | null {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return null;
+  }
+  const token = authHeader.slice('Bearer '.length).trim();
+  return token || null;
 }
 
 function buildValidatedPartner(body: unknown): Partner | null {
@@ -121,9 +135,77 @@ async function startServer() {
 
   app.use(express.json({ limit: '100kb' }));
 
-  app.get('/api/partners', async (_req: Request, res: Response) => {
+  app.post('/api/auth/sign-in', async (req: Request, res: Response) => {
+    const body = req.body as Record<string, unknown> | undefined;
+    const email = sanitizeText(body?.email, 120);
+    const password = sanitizeText(body?.password, 200);
+
+    if (!email || !password) {
+      res.status(400).json({ error: 'Informe e-mail e senha.' });
+      return;
+    }
+
     try {
-      const data = await listPartnersFromDb();
+      const session = await signInWithNeonAuth(email, password);
+      res.json(session);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Falha na autenticação.';
+      res.status(401).json({ error: message });
+    }
+  });
+
+  app.post('/api/auth/sign-up', async (req: Request, res: Response) => {
+    const body = req.body as Record<string, unknown> | undefined;
+    const name = sanitizeText(body?.name, 100);
+    const email = sanitizeText(body?.email, 120);
+    const password = sanitizeText(body?.password, 200);
+
+    if (!name || !email || password.length < 8) {
+      res.status(400).json({
+        error: 'Informe nome, e-mail válido e senha com no mínimo 8 caracteres.',
+      });
+      return;
+    }
+
+    try {
+      const session = await signUpWithNeonAuth(name, email, password);
+      res.status(201).json(session);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Não foi possível criar a conta.';
+      res.status(400).json({ error: message });
+    }
+  });
+
+  app.get('/api/auth/me', async (req: Request, res: Response) => {
+    const token = extractBearerToken(req);
+    if (!token) {
+      res.status(401).json({ error: 'Token ausente.' });
+      return;
+    }
+
+    const user = await verifyNeonJwt(token);
+    if (!user) {
+      res.status(401).json({ error: 'Sessão inválida ou expirada.' });
+      return;
+    }
+
+    res.json({ user });
+  });
+
+  app.get('/api/partners', async (req: Request, res: Response) => {
+    const bearer = extractBearerToken(req);
+    if (bearer) {
+      const verified = await verifyNeonJwt(bearer);
+      if (!verified) {
+        res.status(401).json({ error: 'Sessão inválida ou expirada.' });
+        return;
+      }
+    }
+
+    try {
+      const data = await listPartnersFromDb(bearer || undefined);
       res.json({ partners: data });
     } catch (error) {
       const message =
@@ -133,6 +215,15 @@ async function startServer() {
   });
 
   app.post('/api/partners', async (req: Request, res: Response) => {
+    const bearer = extractBearerToken(req);
+    if (bearer) {
+      const verified = await verifyNeonJwt(bearer);
+      if (!verified) {
+        res.status(401).json({ error: 'Sessão inválida ou expirada.' });
+        return;
+      }
+    }
+
     const validated = buildValidatedPartner(req.body);
     if (!validated) {
       res.status(400).json({
@@ -142,7 +233,7 @@ async function startServer() {
     }
 
     try {
-      const created = await createPartnerInDb(validated);
+      const created = await createPartnerInDb(validated, bearer || undefined);
       res.status(201).json({ partner: created });
     } catch (error) {
       const message =
@@ -152,6 +243,15 @@ async function startServer() {
   });
 
   app.delete('/api/partners/:id', async (req: Request, res: Response) => {
+    const bearer = extractBearerToken(req);
+    if (bearer) {
+      const verified = await verifyNeonJwt(bearer);
+      if (!verified) {
+        res.status(401).json({ error: 'Sessão inválida ou expirada.' });
+        return;
+      }
+    }
+
     const partnerId = sanitizeText(req.params.id, 120);
     if (!partnerId) {
       res.status(400).json({ error: 'ID do parceiro inválido.' });
@@ -159,7 +259,10 @@ async function startServer() {
     }
 
     try {
-      const deleted = await deleteCustomPartnerInDb(partnerId);
+      const deleted = await deleteCustomPartnerInDb(
+        partnerId,
+        bearer || undefined
+      );
       if (!deleted) {
         res.status(404).json({ error: 'Parceiro personalizado não encontrado.' });
         return;

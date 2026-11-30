@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AddPartnerModal } from './components/AddPartnerModal';
+import { AuthModal, type AuthUser } from './components/AuthModal';
 import { Footer } from './components/Footer';
 import { Header, type AppView } from './components/Header';
 import { MediaModal, type MediaModalState } from './components/MediaModal';
@@ -17,6 +18,9 @@ export default function App() {
   );
   const [pendingAnchor, setPendingAnchor] = useState<string | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [authToken, setAuthToken] = useState<string | null>(null);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [mediaModal, setMediaModal] = useState<MediaModalState | null>(null);
 
   const selectedPartner =
@@ -24,8 +28,18 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/partners')
+    const headers: Record<string, string> = {};
+    if (authToken) {
+      headers.Authorization = `Bearer ${authToken}`;
+    }
+
+    fetch('/api/partners', { headers })
       .then(async (res) => {
+        if (res.status === 401 && active) {
+          setAuthToken(null);
+          setAuthUser(null);
+          return null;
+        }
         if (!res.ok) return null;
         return (await res.json()) as { partners?: Partner[] };
       })
@@ -41,7 +55,7 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [authToken]);
 
   useEffect(() => {
     if (currentView === 'inicio') {
@@ -82,11 +96,23 @@ export default function App() {
   };
 
   const handleAddPartner = async (newPartner: Partner) => {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
+    if (authToken) {
+      headers.Authorization = `Bearer ${authToken}`;
+    }
+
     const response = await fetch('/api/partners', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify(newPartner),
     });
+
+    if (response.status === 401) {
+      setAuthToken(null);
+      setAuthUser(null);
+    }
 
     const data = (await response.json().catch(() => ({}))) as {
       partner?: Partner;
@@ -99,6 +125,11 @@ export default function App() {
 
     const created = data.partner;
     setPartners((prev) => [...prev, created]);
+  };
+
+  const handleSignOut = () => {
+    setAuthToken(null);
+    setAuthUser(null);
   };
 
   const handleOpenMedia = (media: Omit<MediaModalState, 'isOpen'>) => {
@@ -127,6 +158,9 @@ export default function App() {
           onSelectPartner={handleSelectPartner}
           onOpenAddModal={() => setIsAddModalOpen(true)}
           onOpenMedia={handleOpenMedia}
+          authUser={authUser}
+          onOpenAuthModal={() => setIsAuthModalOpen(true)}
+          onSignOut={handleSignOut}
         />
       )}
 
@@ -151,6 +185,15 @@ export default function App() {
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         onAddPartner={handleAddPartner}
+      />
+
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        onSuccess={(token, user) => {
+          setAuthToken(token);
+          setAuthUser(user);
+        }}
       />
     </div>
   );
