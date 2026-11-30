@@ -37,7 +37,7 @@ export const ANDERSON_CONTACT = {
   phoneDisplay: '(82) 998769-6152',
   whatsappDigits: '55829987696152',
   heroImageUrl:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBG4JZ_LW_kiJQfaKXSrEP5kxcnw6OEpSle7u9XeabPM0wPjzaLjsfY44TFmk7xENfaCrvSJPZ4yK1eygZcr42SJIsDyyV_vtEkw4rQeZXzs5ddl01FKhIkr3LELy3MLzE-H8GMGVTgLlvb0FClND0i8LV6IJOTyCrS6HPaUeDT3nrrEZSjfiBEyHO76TDWZnRCdd7HswopOolp3gNajveRdDTagXCmIcMBR7aw-6iwyAsQZ8m06Dar5cbb',
+    '/assets/aistudio/WhatsApp_Image_2026-11-26_at_09.40.41_0c3d36d7.jpeg',
 };
 
 const IMG_CARLOS_AVATAR =
