@@ -1,5 +1,5 @@
 import { neon } from '@neondatabase/serverless';
-import { and, asc, eq } from 'drizzle-orm';
+import { asc, eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/neon-http';
 import {
   INITIAL_PARTNERS,
@@ -153,6 +153,77 @@ function mapRestRowToPartner(row: RestPartnerRow): Partner {
   };
 }
 
+export class NeonRestError extends Error {
+  statusCode: number;
+  code?: string;
+
+  constructor(statusCode: number, message: string, code?: string) {
+    super(message);
+    this.name = 'NeonRestError';
+    this.statusCode = statusCode;
+    this.code = code;
+  }
+}
+
+function formatNeonRestError(
+  status: number,
+  rawBody: string
+): NeonRestError {
+  let code: string | undefined;
+  let pgMessage = '';
+  try {
+    const parsed = JSON.parse(rawBody) as {
+      code?: string;
+      message?: string;
+      details?: string;
+      hint?: string;
+    };
+    code = parsed.code;
+    pgMessage = parsed.message || '';
+  } catch {
+    pgMessage = rawBody;
+  }
+
+  if (status === 401 || code === 'PGRST301' || code === 'PGRST302') {
+    return new NeonRestError(
+      401,
+      'Sessão Neon expirada ou inválida. Faça login novamente na aba Parceiros.',
+      code
+    );
+  }
+
+  if (status === 404 || code === 'PGRST205') {
+    return new NeonRestError(
+      404,
+      'A tabela "partners" não foi encontrada no seu banco Neon atual. Crie a tabela no Neon SQL Editor.',
+      code
+    );
+  }
+
+  if (status === 403 || code === '42501') {
+    return new NeonRestError(
+      403,
+      'Permissão negada no Neon Data API. Libere SELECT, INSERT e DELETE na tabela "partners" para a role authenticated.',
+      code
+    );
+  }
+
+  if (status === 409 || code === '23505') {
+    return new NeonRestError(
+      409,
+      'Já existe um parceiro cadastrado com este identificador.',
+      code
+    );
+  }
+
+  const detail = pgMessage ? ` (${pgMessage.slice(0, 140)})` : '';
+  return new NeonRestError(
+    status >= 400 && status < 500 ? status : 502,
+    `Erro na Neon Data API (${status})${detail}`,
+    code
+  );
+}
+
 async function neonRestRequest<T>(
   config: { baseUrl: string; token: string },
   pathAndQuery: string,
@@ -169,9 +240,7 @@ async function neonRestRequest<T>(
 
   if (!response.ok) {
     const errorText = await response.text().catch(() => '');
-    throw new Error(
-      `Neon Data API error (${response.status}): ${errorText.slice(0, 200)}`
-    );
+    throw formatNeonRestError(response.status, errorText);
   }
 
   const text = await response.text();
@@ -305,22 +374,27 @@ export async function listPartnersFromDb(userJwt?: string): Promise<Partner[]> {
         return rows.map(mapRestRowToPartner);
       }
 
-      const seeded = await neonRestRequest<RestPartnerRow[]>(
-        restConfig,
-        '/partners?on_conflict=id',
-        {
-          method: 'POST',
-          headers: { Prefer: 'return=representation,resolution=ignore-duplicates' },
-          body: JSON.stringify(
-            INITIAL_PARTNERS.map((p) => mapPartnerToRestRow(p, false))
-          ),
-        }
-      );
-      return Array.isArray(seeded) && seeded.length > 0
-        ? seeded.map(mapRestRowToPartner)
-        : INITIAL_PARTNERS;
+      try {
+        const seeded = await neonRestRequest<RestPartnerRow[]>(
+          restConfig,
+          '/partners?on_conflict=id',
+          {
+            method: 'POST',
+            headers: { Prefer: 'return=representation,resolution=ignore-duplicates' },
+            body: JSON.stringify(
+              INITIAL_PARTNERS.map((p) => mapPartnerToRestRow(p, false))
+            ),
+          }
+        );
+        return Array.isArray(seeded) && seeded.length > 0
+          ? seeded.map(mapRestRowToPartner)
+          : INITIAL_PARTNERS;
+      } catch {
+        return INITIAL_PARTNERS;
+      }
     } catch (error) {
       console.error('Failed to query partners from Neon Data API:', error);
+      if (error instanceof NeonRestError) throw error;
       throw new Error('Não foi possível carregar os parceiros via Neon Data API.', {
         cause: error,
       });
@@ -391,6 +465,7 @@ export async function createPartnerInDb(
       return { ...input, isCustom: true };
     } catch (error) {
       console.error('Failed to insert partner via Neon Data API:', error);
+      if (error instanceof NeonRestError) throw error;
       throw new Error('Não foi possível salvar o parceiro via Neon Data API.', {
         cause: error,
       });
@@ -400,6 +475,88 @@ export async function createPartnerInDb(
   const saved = { ...input, isCustom: true };
   memoryPartners.push(saved);
   return saved;
+}
+
+export async function updatePartnerInDb(
+  id: string,
+  input: Partner,
+  userJwt?: string
+): Promise<Partner | null> {
+  const db = getDb();
+  if (db) {
+    try {
+      await ensureSchemaAndSeed();
+      const [updated] = await db
+        .update(partners)
+        .set({
+          name: input.name,
+          role: input.role,
+          shortRole: input.shortRole,
+          badgeText: input.badgeText,
+          badgeIcon: input.badgeIcon,
+          description: input.description,
+          fullBio: input.fullBio,
+          whatsapp: input.whatsapp,
+          instagram: input.instagram,
+          email: input.email,
+          avatarUrl: input.avatarUrl,
+          coverUrl: input.coverUrl,
+          featuredVideoTitle: input.featuredVideoTitle,
+          featuredVideoSubtitle: input.featuredVideoSubtitle,
+          featuredVideoDuration: input.featuredVideoDuration,
+          videos: input.videos,
+          gallery: input.gallery,
+          services: input.services,
+        })
+        .where(eq(partners.id, id))
+        .returning();
+
+      return updated ? mapRowToPartner(updated) : null;
+    } catch (error) {
+      console.error('Failed to update partner in Neon SQL:', error);
+      throw new Error('Não foi possível atualizar o parceiro no banco de dados.', {
+        cause: error,
+      });
+    }
+  }
+
+  const restConfig = getNeonRestConfig(userJwt);
+  if (restConfig) {
+    try {
+      const restRow = mapPartnerToRestRow(input, Boolean(input.isCustom));
+      const { id: _ignoredId, ...patchBody } = restRow;
+      const updated = await neonRestRequest<RestPartnerRow[]>(
+        restConfig,
+        `/partners?id=eq.${encodeURIComponent(id)}`,
+        {
+          method: 'PATCH',
+          headers: { Prefer: 'return=representation' },
+          body: JSON.stringify(patchBody),
+        }
+      );
+      if (Array.isArray(updated) && updated[0]) {
+        return mapRestRowToPartner(updated[0]);
+      }
+      return null;
+    } catch (error) {
+      console.error('Failed to update partner via Neon Data API:', error);
+      if (error instanceof NeonRestError) throw error;
+      throw new Error('Não foi possível atualizar o parceiro via Neon Data API.', {
+        cause: error,
+      });
+    }
+  }
+
+  const idx = memoryPartners.findIndex((p) => p.id === id);
+  if (idx === -1) {
+    // Allow updating a partner restored from client snapshot
+    const saved = { ...input, id };
+    memoryPartners.push(saved);
+    return saved;
+  }
+  const merged = { ...memoryPartners[idx], ...input, id };
+  memoryPartners[idx] = merged;
+  return merged;
 }
 
 export async function deleteCustomPartnerInDb(
@@ -412,7 +569,7 @@ export async function deleteCustomPartnerInDb(
       await ensureSchemaAndSeed();
       const deleted = await db
         .delete(partners)
-        .where(and(eq(partners.id, id), eq(partners.isCustom, true)))
+        .where(eq(partners.id, id))
         .returning({ id: partners.id });
       return deleted.length > 0;
     } catch (error) {
@@ -428,7 +585,7 @@ export async function deleteCustomPartnerInDb(
     try {
       const deleted = await neonRestRequest<RestPartnerRow[]>(
         restConfig,
-        `/partners?id=eq.${encodeURIComponent(id)}&is_custom=eq.true`,
+        `/partners?id=eq.${encodeURIComponent(id)}`,
         {
           method: 'DELETE',
           headers: { Prefer: 'return=representation' },
@@ -437,13 +594,14 @@ export async function deleteCustomPartnerInDb(
       return Array.isArray(deleted) && deleted.length > 0;
     } catch (error) {
       console.error('Failed to delete partner via Neon Data API:', error);
+      if (error instanceof NeonRestError) throw error;
       throw new Error('Não foi possível remover o parceiro via Neon Data API.', {
         cause: error,
       });
     }
   }
 
-  const idx = memoryPartners.findIndex((p) => p.id === id && p.isCustom);
+  const idx = memoryPartners.findIndex((p) => p.id === id);
   if (idx === -1) return false;
   memoryPartners.splice(idx, 1);
   return true;

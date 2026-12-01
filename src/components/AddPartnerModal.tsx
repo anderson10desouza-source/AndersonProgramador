@@ -3,23 +3,59 @@ import type { Partner } from '../data/partners';
 
 interface AddPartnerModalProps {
   isOpen: boolean;
+  editingPartner?: Partner | null;
   onClose: () => void;
   onAddPartner: (partner: Partner) => Promise<void>;
+  onUpdatePartner?: (partner: Partner) => Promise<void>;
 }
 
-export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerModalProps) {
+export function AddPartnerModal({
+  isOpen,
+  editingPartner = null,
+  onClose,
+  onAddPartner,
+  onUpdatePartner,
+}: AddPartnerModalProps) {
   const [name, setName] = useState('');
   const [role, setRole] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [instagram, setInstagram] = useState('');
   const [description, setDescription] = useState('');
   const [email, setEmail] = useState('');
+  const [photoUrl, setPhotoUrl] = useState('');
+  const [servicesText, setServicesText] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const isEditing = Boolean(editingPartner);
 
   useEffect(() => {
     if (!isOpen) return;
     setErrorMessage(null);
+
+    if (editingPartner) {
+      setName(editingPartner.name);
+      setRole(editingPartner.role);
+      setWhatsapp(editingPartner.whatsapp);
+      setInstagram(editingPartner.instagram);
+      setDescription(editingPartner.description);
+      setEmail(editingPartner.email);
+      setPhotoUrl(editingPartner.coverUrl || editingPartner.avatarUrl || '');
+      setServicesText(editingPartner.services.join('\n'));
+    } else {
+      setName('');
+      setRole('');
+      setWhatsapp('');
+      setInstagram('');
+      setDescription('');
+      setEmail('');
+      setPhotoUrl('');
+      setServicesText('');
+    }
+  }, [isOpen, editingPartner]);
+
+  useEffect(() => {
+    if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !isSubmitting) {
         onClose();
@@ -31,15 +67,36 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
 
   if (!isOpen) return null;
 
+  const isValidMediaUrl = (value: string): boolean => {
+    if (!value) return true;
+    if (/^\/api\/media\/[0-9a-f-]{36}$/i.test(value)) return true;
+    try {
+      const parsed = new URL(value);
+      return parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  };
+
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     const trimmedName = name.trim();
     const trimmedRole = role.trim();
     const trimmedWhatsapp = whatsapp.trim();
-    if (!trimmedName || !trimmedRole || !trimmedWhatsapp) return;
+    const trimmedPhoto = photoUrl.trim();
+
+    if (!trimmedName || !trimmedRole || !trimmedWhatsapp) {
+      setErrorMessage('Preencha nome, especialidade e WhatsApp do parceiro.');
+      return;
+    }
 
     if (trimmedWhatsapp.replace(/\D/g, '').length < 8) {
       setErrorMessage('Informe um número de WhatsApp válido com DDD.');
+      return;
+    }
+
+    if (!isValidMediaUrl(trimmedPhoto)) {
+      setErrorMessage('A URL da foto deve começar com https:// (ou deixe em branco).');
       return;
     }
 
@@ -63,6 +120,46 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
       description.trim() ||
       `Serviços especializados em ${trimmedRole} com atendimento personalizado junto ao Anderson Programador.`;
 
+    const parsedServices = servicesText
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (editingPartner && onUpdatePartner) {
+      const updatedPartner: Partner = {
+        ...editingPartner,
+        name: trimmedName,
+        role: trimmedRole,
+        shortRole: trimmedRole,
+        badgeText: trimmedRole.toUpperCase(),
+        description: summary,
+        fullBio: summary,
+        whatsapp: trimmedWhatsapp,
+        instagram: formattedIg,
+        email: cleanEmail,
+        avatarUrl: trimmedPhoto || editingPartner.avatarUrl,
+        coverUrl: trimmedPhoto || editingPartner.coverUrl,
+        services:
+          parsedServices.length > 0 ? parsedServices : editingPartner.services,
+      };
+
+      try {
+        setIsSubmitting(true);
+        setErrorMessage(null);
+        await onUpdatePartner(updatedPartner);
+        onClose();
+      } catch (error) {
+        setErrorMessage(
+          error instanceof Error
+            ? error.message
+            : 'Não foi possível salvar as alterações do parceiro.'
+        );
+      } finally {
+        setIsSubmitting(false);
+      }
+      return;
+    }
+
     const newPartner: Partner = {
       id: `${cleanSlug || 'parceiro'}-${Date.now()}`,
       name: trimmedName,
@@ -75,8 +172,8 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
       whatsapp: trimmedWhatsapp,
       instagram: formattedIg,
       email: cleanEmail,
-      avatarUrl: '',
-      coverUrl: '',
+      avatarUrl: trimmedPhoto,
+      coverUrl: trimmedPhoto,
       featuredVideoTitle: `Apresentação — ${trimmedName}`,
       featuredVideoSubtitle: trimmedRole,
       featuredVideoDuration: '01:00',
@@ -85,9 +182,10 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
           id: `vid-${Date.now()}`,
           title: `${trimmedName} — ${trimmedRole}`,
           subtitle: 'Apresentação do parceiro',
-          imageUrl: '',
+          imageUrl: trimmedPhoto,
           duration: '01:00',
           tag: 'Apresentação',
+          kind: 'video',
         },
       ],
       gallery: [
@@ -95,14 +193,18 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
           id: `img-${Date.now()}`,
           title: `${trimmedName} — Portfólio`,
           subtitle: trimmedRole,
-          imageUrl: '',
+          imageUrl: trimmedPhoto,
+          kind: 'photo',
         },
       ],
-      services: [
-        `Consultoria e atendimento em ${trimmedRole}`,
-        'Projetos sob medida integrados com tecnologia e design',
-        'Suporte direto via WhatsApp',
-      ],
+      services:
+        parsedServices.length > 0
+          ? parsedServices
+          : [
+              `Consultoria e atendimento em ${trimmedRole}`,
+              'Projetos sob medida integrados com tecnologia e design',
+              'Suporte direto via WhatsApp',
+            ],
       isCustom: true,
     };
 
@@ -110,12 +212,6 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
       setIsSubmitting(true);
       setErrorMessage(null);
       await onAddPartner(newPartner);
-      setName('');
-      setRole('');
-      setWhatsapp('');
-      setInstagram('');
-      setDescription('');
-      setEmail('');
       onClose();
     } catch (error) {
       setErrorMessage(
@@ -145,7 +241,7 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
             id="add-partner-title"
             className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
           >
-            Adicionar Amigo Parceiro
+            {isEditing ? 'Editar Parceiro' : 'Adicionar Amigo Parceiro'}
           </h3>
           <button
             type="button"
@@ -252,6 +348,23 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
 
           <div className="flex flex-col gap-gutter-xs">
             <label
+              htmlFor="partner-photo"
+              className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+            >
+              Foto / Imagem (URL HTTPS, opcional)
+            </label>
+            <input
+              id="partner-photo"
+              type="text"
+              value={photoUrl}
+              onChange={(e) => setPhotoUrl(e.target.value)}
+              placeholder="https://..."
+              className="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+            />
+          </div>
+
+          <div className="flex flex-col gap-gutter-xs">
+            <label
               htmlFor="partner-description"
               className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
             >
@@ -266,6 +379,25 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
               className="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary resize-none"
             />
           </div>
+
+          {isEditing && (
+            <div className="flex flex-col gap-gutter-xs">
+              <label
+                htmlFor="partner-services"
+                className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+              >
+                Lista de serviços (um por linha)
+              </label>
+              <textarea
+                id="partner-services"
+                rows={3}
+                value={servicesText}
+                onChange={(e) => setServicesText(e.target.value)}
+                placeholder="Serviço 1&#10;Serviço 2"
+                className="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary resize-none"
+              />
+            </div>
+          )}
 
           {errorMessage && (
             <p
@@ -284,7 +416,13 @@ export function AddPartnerModal({ isOpen, onClose, onAddPartner }: AddPartnerMod
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               check
             </span>
-            <span>{isSubmitting ? 'Salvando...' : 'Salvar Parceiro'}</span>
+            <span>
+              {isSubmitting
+                ? 'Salvando...'
+                : isEditing
+                ? 'Salvar Alterações'
+                : 'Salvar Parceiro'}
+            </span>
           </button>
         </form>
       </div>

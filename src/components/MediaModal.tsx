@@ -7,6 +7,7 @@ export interface MediaModalState {
   type: 'image' | 'video';
   title: string;
   imageUrl: string;
+  mediaUrl?: string;
   duration?: string;
 }
 
@@ -36,21 +37,22 @@ export function MediaModal({ media, onClose }: MediaModalProps) {
   const [isDownloading, setIsDownloading] = useState(false);
 
   const totalSeconds = parseDurationSeconds(media?.duration);
+  const hasRealVideo = Boolean(media?.type === 'video' && media?.mediaUrl);
 
   useEffect(() => {
     if (!media?.isOpen) return;
     setIsPlaying(true);
     setElapsed(0);
     setIsDownloading(false);
-  }, [media?.isOpen, media?.title, media?.imageUrl]);
+  }, [media?.isOpen, media?.title, media?.imageUrl, media?.mediaUrl]);
 
   useEffect(() => {
-    if (!media?.isOpen || media.type !== 'video' || !isPlaying) return;
+    if (!media?.isOpen || media.type !== 'video' || hasRealVideo || !isPlaying) return;
     const interval = window.setInterval(() => {
       setElapsed((prev) => (prev + 1 >= totalSeconds ? 0 : prev + 1));
     }, 1000);
     return () => window.clearInterval(interval);
-  }, [media?.isOpen, media?.type, isPlaying, totalSeconds]);
+  }, [media?.isOpen, media?.type, hasRealVideo, isPlaying, totalSeconds]);
 
   useEffect(() => {
     if (!media?.isOpen) return;
@@ -70,7 +72,7 @@ export function MediaModal({ media, onClose }: MediaModalProps) {
   const handleDownload = async () => {
     try {
       setIsDownloading(true);
-      await downloadMediaAsset(media.imageUrl, media.title);
+      await downloadMediaAsset(media.mediaUrl || media.imageUrl, media.title);
     } finally {
       setIsDownloading(false);
     }
@@ -122,45 +124,58 @@ export function MediaModal({ media, onClose }: MediaModalProps) {
         </div>
 
         <div className="relative rounded-md overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-          <ResilientImage
-            src={media.imageUrl}
-            alt={media.title}
-            className="w-full max-h-96 min-h-60 object-cover"
-            fallbackIcon={media.type === 'video' ? 'videocam' : 'photo'}
-            fallbackLabel={media.title}
-          />
+          {hasRealVideo && media.mediaUrl ? (
+            <video
+              src={media.mediaUrl}
+              poster={media.imageUrl || undefined}
+              controls
+              autoPlay
+              playsInline
+              className="w-full max-h-96 bg-black"
+            />
+          ) : (
+            <>
+              <ResilientImage
+                src={media.imageUrl}
+                alt={media.title}
+                className="w-full max-h-96 min-h-60 object-cover"
+                fallbackIcon={media.type === 'video' ? 'videocam' : 'photo'}
+                fallbackLabel={media.title}
+              />
 
-          {media.type === 'video' && (
-            <div className="p-gutter-md bg-light-surface-container-high dark:bg-dark-surface-container-high flex flex-col gap-gutter-sm">
-              <div className="w-full h-1.5 rounded-full bg-light-outline-variant/40 dark:bg-dark-outline-variant/40 overflow-hidden">
-                <div
-                  className="h-full bg-light-secondary-container dark:bg-dark-secondary-container transition-all duration-300"
-                  style={{ width: `${progressPct}%` }}
-                />
-              </div>
-              <div className="flex items-center justify-between gap-gutter-md">
-                <button
-                  type="button"
-                  onClick={() => setIsPlaying((prev) => !prev)}
-                  className="inline-flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface hover:opacity-80 cursor-pointer"
-                >
-                  <span
-                    className="material-symbols-outlined text-headline-md text-light-secondary dark:text-dark-secondary"
-                    aria-hidden="true"
-                  >
-                    {isPlaying ? 'pause' : 'play_arrow'}
-                  </span>
-                  <span className="font-label text-label-sm">
-                    {isPlaying
-                      ? 'Reproduzindo apresentação em vídeo do parceiro'
-                      : 'Apresentação pausada'}
-                  </span>
-                </button>
-                <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">
-                  {formatSeconds(elapsed)} / {media.duration || '01:24'}
-                </span>
-              </div>
-            </div>
+              {media.type === 'video' && (
+                <div className="p-gutter-md bg-light-surface-container-high dark:bg-dark-surface-container-high flex flex-col gap-gutter-sm">
+                  <div className="w-full h-1.5 rounded-full bg-light-outline-variant/40 dark:bg-dark-outline-variant/40 overflow-hidden">
+                    <div
+                      className="h-full bg-light-secondary-container dark:bg-dark-secondary-container transition-all duration-300"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-gutter-md">
+                    <button
+                      type="button"
+                      onClick={() => setIsPlaying((prev) => !prev)}
+                      className="inline-flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface hover:opacity-80 cursor-pointer"
+                    >
+                      <span
+                        className="material-symbols-outlined text-headline-md text-light-secondary dark:text-dark-secondary"
+                        aria-hidden="true"
+                      >
+                        {isPlaying ? 'pause' : 'play_arrow'}
+                      </span>
+                      <span className="font-label text-label-sm">
+                        {isPlaying
+                          ? 'Reproduzindo apresentação em vídeo do parceiro'
+                          : 'Apresentação pausada'}
+                      </span>
+                    </button>
+                    <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">
+                      {formatSeconds(elapsed)} / {media.duration || '01:24'}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

@@ -1,10 +1,16 @@
+export type PartnerMediaKind = 'photo' | 'video' | 'audio' | 'message';
+
 export interface PartnerMediaItem {
   id: string;
   title: string;
   subtitle: string;
   imageUrl: string;
+  mediaUrl?: string;
+  text?: string;
+  kind?: PartnerMediaKind;
   duration?: string;
   tag?: string;
+  createdAt?: string;
 }
 
 export interface Partner {
@@ -34,8 +40,8 @@ export const ANDERSON_CONTACT = {
   name: 'Anderson Programador',
   tagline: 'Sistemas & Designer Gráfico',
   shortTagline: 'Sistemas & Design',
-  phoneDisplay: '(82) 998769-6152',
-  whatsappDigits: '55829987696152',
+  phoneDisplay: '(82) 98769-6152',
+  whatsappDigits: '5582987696152',
   heroImageUrl:
     '/assets/aistudio/WhatsApp_Image_2026-11-26_at_09.40.41_0c3d36d7.jpeg',
 };
@@ -280,15 +286,101 @@ export function buildWhatsAppUrl(phone: string, message?: string): string {
   return `https://wa.me/${fullNumber}`;
 }
 
+export function getPartnerPhotos(partner: Partner): PartnerMediaItem[] {
+  return partner.gallery.filter((item) => !item.kind || item.kind === 'photo');
+}
+
+export function getPartnerMessages(partner: Partner): PartnerMediaItem[] {
+  return partner.gallery.filter((item) => item.kind === 'message');
+}
+
+export function getPartnerAudios(partner: Partner): PartnerMediaItem[] {
+  return partner.gallery.filter((item) => item.kind === 'audio');
+}
+
 const STORAGE_KEY = 'anderson_programador_custom_partners_v1';
+const OVERRIDES_STORAGE_KEY = 'anderson_programador_partner_overrides_v1';
+const DELETED_STORAGE_KEY = 'anderson_programador_deleted_partners_v1';
+
+export function loadDeletedPartnerIds(): string[] {
+  try {
+    const raw = localStorage.getItem(DELETED_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed)
+      ? parsed.filter((item): item is string => typeof item === 'string')
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+export function loadPartnerOverrides(): Record<string, Partner> {
+  try {
+    const raw = localStorage.getItem(OVERRIDES_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, Partner>;
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function savePartnerOverrideLocally(partner: Partner): void {
+  try {
+    const overrides = loadPartnerOverrides();
+    overrides[partner.id] = partner;
+    localStorage.setItem(OVERRIDES_STORAGE_KEY, JSON.stringify(overrides));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function markPartnerDeletedLocally(id: string): void {
+  try {
+    const currentDeleted = new Set(loadDeletedPartnerIds());
+    currentDeleted.add(id);
+    localStorage.setItem(
+      DELETED_STORAGE_KEY,
+      JSON.stringify(Array.from(currentDeleted))
+    );
+
+    const overrides = loadPartnerOverrides();
+    if (overrides[id]) {
+      delete overrides[id];
+      localStorage.setItem(OVERRIDES_STORAGE_KEY, JSON.stringify(overrides));
+    }
+
+    const rawCustom = localStorage.getItem(STORAGE_KEY);
+    if (rawCustom) {
+      const custom = JSON.parse(rawCustom) as Partner[];
+      if (Array.isArray(custom)) {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(custom.filter((p) => p.id !== id))
+        );
+      }
+    }
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 export function loadPartners(): Partner[] {
   try {
+    const deletedIds = new Set(loadDeletedPartnerIds());
+    const overrides = loadPartnerOverrides();
+    const base = INITIAL_PARTNERS.filter((p) => !deletedIds.has(p.id)).map(
+      (p) => overrides[p.id] ?? p
+    );
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return INITIAL_PARTNERS;
+    if (!raw) return base;
     const custom = JSON.parse(raw) as Partner[];
-    if (!Array.isArray(custom)) return INITIAL_PARTNERS;
-    return [...INITIAL_PARTNERS, ...custom];
+    if (!Array.isArray(custom)) return base;
+    const customResolved = custom
+      .filter((p) => !deletedIds.has(p.id))
+      .map((p) => overrides[p.id] ?? p);
+    return [...base, ...customResolved];
   } catch {
     return INITIAL_PARTNERS;
   }

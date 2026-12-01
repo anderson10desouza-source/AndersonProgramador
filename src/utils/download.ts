@@ -69,6 +69,23 @@ export async function downloadMediaAsset(
     return;
   }
 
+  if (imageUrl.startsWith('/api/media/')) {
+    try {
+      const downloadUrl = `/api/download?url=${encodeURIComponent(
+        imageUrl
+      )}&filename=${encodeURIComponent(baseName)}`;
+      const response = await fetch(downloadUrl);
+      if (response.ok) {
+        const blob = await response.blob();
+        const ext = blob.type.split('/')[1]?.replace('mpeg', 'mp3') || 'bin';
+        triggerBlobDownload(blob, `${baseName}.${ext}`);
+        return;
+      }
+    } catch {
+      // Fall back to direct anchor download
+    }
+  }
+
   try {
     const parsed = new URL(imageUrl);
     if (parsed.protocol === 'https:' && parsed.hostname === 'lh3.googleusercontent.com') {
@@ -89,7 +106,7 @@ export async function downloadMediaAsset(
 
   const link = document.createElement('a');
   link.href = imageUrl;
-  link.download = `${baseName}.jpg`;
+  link.download = baseName;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   document.body.appendChild(link);
